@@ -7,7 +7,12 @@ Library           AppiumLibrary
 
 Open The Application
     [Arguments]    ${remote_url}    ${DEVICE_NAME}          ${platformName}     ${app_package}      ${app_activity}
-    Open Application    ${remote_url}      deviceName=${DEVICE_NAME}    automationName=UiAutomator2     platformName=${platformName}    appPackage=${app_package}     appActivity=${app_activity}
+    Open Application    ${remote_url}
+    ...    platformName=${platformName}
+    ...    appium:deviceName=${DEVICE_NAME}
+    ...    appium:automationName=UiAutomator2
+    ...    appium:appPackage=${app_package}
+    ...    appium:appActivity=${app_activity}
 
 Login to App
     Wait Until Page Contains Element    ${country_Icon}     timeout=20s
@@ -37,7 +42,7 @@ ${remote_url}                 http://127.0.0.1:4723
 ${platformName}               Android
 ${android_platform_version}   12
 ${device_name}                emulator-5562
-${app_path}                   C:/Users/mohamed.ali/Desktop/Backlog/app-preproduction-google-debug.apk
+${app_path}                   ${CURDIR}/../apps/app-preproduction-google-debug.apk
 ${app_package}                com.yatechnologies.yassir_rider.preprod
 ${app_activity}               com.yassir.dashboard.presentation.dashboard.DashboardActivity
 ${profile_icon}               com.yatechnologies.yassir_rider.preprod:id/text_user_name_initial
@@ -55,10 +60,9 @@ ${Profile_Text_Phone}         id=${app_package}:id/text_phone
 
 
 
-${desired_capabilities}=    Create Dictionary
-...                         platformName=android
-...                         platformVersion=${android_platform_version}
-...                         deviceName=${device_name}
-...                         app=${app_path}
-...                         autoGrantPermissions=${auto_grant_permissions}
-...                         noReset=${no_reset}
+&{desired_capabilities}       platformName=android
+...                           appium:platformVersion=${android_platform_version}
+...                           appium:deviceName=${device_name}
+...                           appium:app=${app_path}
+...                           appium:autoGrantPermissions=${auto_grant_permissions}
+...                           appium:noReset=${no_reset}
