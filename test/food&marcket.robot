@@ -1,6 +1,6 @@
 *** Settings ***
 Resource    ../config/base.robot
-Resource    voucher.robot
+Resource    voucher.resource
 Library     AppiumLibrary
 
 *** Keywords ***
