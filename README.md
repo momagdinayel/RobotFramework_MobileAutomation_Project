@@ -79,7 +79,7 @@ Robot writes `log.html`, `report.html` and `output.xml` to the output directory 
 
 ## Notes
 
-- Test data (a phone number in `Login to App`, `config/base.robot` line 25, and the `${promoCode}` variable, line 40) is hard-coded. Confirm these are non-production values before running the suites against a real account.
+- Test data (the login account and `${promoCode}`) lives in `config/base.robot`. Supply your own values there or with `-v NAME:value` on the command line.
 - `${app_path}` points to `apps/app-preproduction-google-debug.apk`, which you must provide yourself. It is only used by the `&{desired_capabilities}` dictionary; the tests start the already-installed app by package and activity.
 - The locators belong to one specific pre-production build. A newer app build may need updated locators, so the full run has not been re-verified in 2026.
 - `Open Application offer Interact` ends with a locator that looks unfinished (`////android.widget.TextView[@text="offer"]`). It is kept as written.
